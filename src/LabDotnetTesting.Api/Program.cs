@@ -33,6 +33,11 @@ WebApplication app = builder.Build();
 
 _ = app.UseExceptionHandler();
 
+// Routing builds the endpoints on the first request. Without this call, WebApplication adds routing
+// before the exception handler, so a missing IClock escapes it: an empty 500 in Production and the
+// developer page with a stack trace in Development.
+_ = app.UseRouting();
+
 if (app.Environment.IsDevelopment())
 {
     _ = app.MapOpenApi();
